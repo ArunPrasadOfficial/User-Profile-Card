@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile Card Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+<main>
+  <h1>Profile Card Generator</h1>
+  <p class="sub">Fill in three fields and get a shareable-looking card.</p>
+  <div class="columns">
+    <form id="form" class="panel" novalidate>
+      <label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name">
+      <small class="field-error" data-for="name"></small>
+      <label for="bio">Bio</label><textarea id="bio" name="bio" rows="4"></textarea>
+      <div class="muted" id="counter">0 / 200</div>
+      <small class="field-error" data-for="bio"></small>
+      <label for="image_url">Image URL</label><input type="url" id="image_url" name="image_url" placeholder="https://">
+      <small class="field-error" data-for="image_url"></small>
+      <div class="error" id="error" role="alert"></div>
+      <button id="save">Create card</button>
+    </form>
+    <section class="panel card" id="card" aria-live="polite"><p class="muted">Your card will appear here.</p></section>
+  </div>
+</main>
+</body>
+</html>
